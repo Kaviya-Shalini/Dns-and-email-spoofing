@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DNS Guardian – Settings</title>
+    <link rel="stylesheet" href="warning.css" />
+    <style>
+      .row { display: flex; gap: 8px; margin: 6px 0; }
+      input[type="text"], input[type="number"] { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #263166; background: #0f172a; color: #fff; }
+      label { display: block; margin: 8px 0 4px; }
+      .list { background: #0f172a; border: 1px solid #263166; border-radius: 12px; padding: 10px; }
+      .pill { display: inline-flex; align-items: center; gap: 8px; background: #1f2a5a; border: 1px solid #334155; padding: 6px 10px; border-radius: 999px; margin: 4px; }
+      .pill button { padding: 2px 8px; border-radius: 8px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .save { background: #22c55e; }
+      .danger { background: #ef4444; }
+      button { padding: 8px 12px; border-radius: 10px; border: 0; cursor: pointer; font-weight: 600; }
+      h1 { margin-top: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <h1>DNS Guardian – Settings</h1>
+        <div class="grid">
+          <div>
+            <label><input type="checkbox" id="enabled"/> Enable protection</label>
+            <label>Levenshtein threshold (0-3)</label>
+            <input type="number" id="lev" min="0" max="5"/>
+            <label>Max extra characters in label (0-4)</label>
+            <input type="number" id="ins" min="0" max="10"/>
+            <label><input type="checkbox" id="redirects"/> Flag suspicious redirects</label>
+          </div>
+          <div>
+            <label>Add protected domain</label>
+            <div class="row">
+              <input id="protInput" type="text" placeholder="e.g., paytm.com"/>
+              <button id="addProt">Add</button>
+            </div>
+            <div id="protList" class="list"></div>
+
+            <label>Add whitelist (never block)</label>
+            <div class="row">
+              <input id="whiteInput" type="text" placeholder="example.org"/>
+              <button id="addWhite">Add</button>
+            </div>
+            <div id="whiteList" class="list"></div>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <button id="save" class="save">Save</button>
+          <button id="reset" class="danger">Reset to defaults</button>
+        </div>
+      </div>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

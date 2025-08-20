@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "DNS Guardian \u2013 Spoofing Blocker (MV3 DNR)",
+  "version": "2.1.0",
+  "description": "Blocks suspicious/spoofed domains using Declarative Net Request and shows an in-tab warning page with Go Back / Proceed.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "action": {
+    "default_title": "DNS Guardian"
+  },
+  "options_page": "options.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "warning.html",
+        "warning.css",
+        "warning.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

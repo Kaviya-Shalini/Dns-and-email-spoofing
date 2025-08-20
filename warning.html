@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>⚠️ Spoofed Website Warning</title>
+    <link rel="stylesheet" href="warning.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <div class="icon">⚠️</div>
+        <h1>Potentially Spoofed Website</h1>
+        <p class="lead">
+          You were about to open a site that looks suspicious or may be a spoof of a popular site.
+        </p>
+        <div id="target">Loading…</div>
+        <div class="actions">
+          <button id="backBtn">Go Back</button>
+          <button id="proceedBtn">Proceed anyway (not recommended)</button>
+        </div>
+        <details>
+          <summary>Why am I seeing this?</summary>
+          <ul>
+            <li>Domain uses lookalike characters or very similar spelling.</li>
+            <li>Punycode (internationalized) domain that can mimic trusted brands.</li>
+            <li>Redirected from one site to a suspiciously similar different domain.</li>
+          </ul>
+        </details>
+      </div>
+      <footer>
+        <a href="options.html" target="_blank">Open DNS Guardian settings</a>
+      </footer>
+    </div>
+    <script src="warning.js"></script>
+  </body>
+</html>
